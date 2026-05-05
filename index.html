@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>LunaScript Scanner + Parser</title>
+		<link rel="stylesheet" href="./styles.css" />
+	</head>
+	<body>
+		<div class="wrap">
+			<header>
+				<div>
+					<h1>LunaScript | Scanner & Recursive Descent Parser</h1>
+				</div>
+				<div class="actions">
+					<button id="scanBtn" class="primary">Scan</button>
+					<button id="parseBtn">Parse</button>
+					<div class="pill"><b id="tokCount">0</b> tokens</div>
+				</div>
+			</header>
+
+			<div class="grid">
+				<section class="panel">
+					<div class="hd">
+						<div class="title">Code input</div>
+						<div class="hint">Comments start with <code>#</code></div>
+					</div>
+					<textarea id="code" spellcheck="false"></textarea>
+				</section>
+
+				<section class="panel">
+					<div class="hd">
+						<div class="title">Parsing result</div>
+						<div class="hint">Success or first syntax error</div>
+					</div>
+					<div class="result" id="parseResult">
+						<div class="status warn">Not parsed yet</div>
+						<pre>Click Parse after Scan.</pre>
+					</div>
+				</section>
+
+				<section class="panel" style="grid-column: 1 / -1">
+					<div class="hd">
+						<div class="title">Lexical analysis table</div>
+						<div class="hint">Token Type + Lexeme</div>
+					</div>
+					<div class="tableWrap">
+						<table>
+							<thead>
+								<tr>
+									<th style="width: 230px">Token Type</th>
+									<th>Lexeme</th>
+								</tr>
+							</thead>
+							<tbody id="lexTableBody"></tbody>
+						</table>
+					</div>
+				</section>
+			</div>
+		</div>
+
+		<script src="./scanner.js" defer></script>
+		<script src="./parser-core.js" defer></script>
+		<script src="./parser-expr.js" defer></script>
+		<script src="./parser-stmt.js" defer></script>
+		<script src="./parser-entry.js" defer></script>
+		<script src="./ui.js" defer></script>
+	</body>
+</html>

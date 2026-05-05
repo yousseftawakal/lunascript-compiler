@@ -1,0 +1,155 @@
+"Name" = 'LunaScript'       
+"Author" = 'Youssef Tawakal'
+"Version" = '1.0'
+"About" = 'A simple programming language'
+"Start Symbol" = <Start>
+
+
+!===================================
+!===================================
+
+Id = {Letter} {AlphaNumeric}*
+
+Number = {Digit}+ ('.'{Digit}+)?
+
+String = '"' {Printable}* '"'
+
+Comment = '#' {Printable}*
+
+!===================================
+!===================================
+
+<Statements> ::= <Statement>
+               | <Statements> <Statement>
+
+<Statement> ::= <Type Decl> ';'
+              | <Declare> ';'
+              | <Assign> ';'
+              | <Condition>
+              | <Func Decl>
+              | <Func Call> ';'
+              | <Return> ';'
+              | <For Loop>
+              | <While Loop>
+              
+!===================================
+!===================================
+
+<Expression> ::= <Or Exp>
+
+<Or Exp> ::= <Or Exp> '||' <And Exp>
+            | <And Exp>
+          
+<And Exp> ::= <And Exp> '&&' <Comp Exp>
+            | <Comp Exp>
+
+
+<Comp Op> ::= '==' | '!=' | '>' | '<' | '>=' | '<='
+
+<Comp Exp> ::= <Comp Exp> <Comp Op> <Add Exp>
+            | <Add Exp>
+
+<Add Exp> ::= <Add Exp> '+' <Mul Exp>
+            | <Add Exp> '-' <Mul Exp>
+            | <Mul Exp>
+
+<Mul Exp> ::= <Mul Exp> '*' <Unary Exp>
+            | <Mul Exp> '/' <Unary Exp>
+            | <Mul Exp> '%' <Unary Exp>
+            | <Unary Exp>
+
+<Unary Exp> ::= '+' <Term>
+              | '-' <Term>
+              | '!' <Term>
+              | <Term>
+
+<Term> ::= Id
+         | Number
+         | String
+         | <Func Call>
+         | '(' <Expression> ')'
+
+
+!===================================
+
+<Block> ::= '{' <Statements> '}'
+
+!===================================
+
+<Type Union> ::= <Type>
+               | <Type Union> '|' <Type>
+
+<Type> ::= Id | 'any' | 'void' | 'int' | 'float' | 'string' | 'bool' | 'null'
+
+<Typed IDs> ::= <Typed ID>
+           | <Typed IDs> ',' <Typed ID>
+
+<Typed ID> ::= Id
+            | Id ':' <Type Union>
+
+<IDs> ::= Id
+        | <IDs> ',' Id
+
+!===================================
+
+<Args> ::= <Expression>
+         | <Args> ',' <Expression>
+
+!===================================
+
+<Else If> ::= 'else if' '(' <Expression> ')' <Block>
+            | <Else If> 'else if' '(' <Expression> ')' <Block>
+
+<For Init> ::= <Declare>
+             | <Assign>
+
+!======================================================================
+!======================================================================
+
+<Start> ::= <Statements>
+
+!======================================================================
+!======================================================================
+
+! Data Type Declaration
+<Type Decl> ::= 'type' Id '=' <Type Union>
+
+! Variable Declaration
+<Declare> ::= 'var' <Typed IDs>
+            | 'var' <Typed IDs> '=' <Expression>
+            | 'const' <IDs> '=' <Expression>
+
+! Assignment
+<Assign> ::= <IDs> '=' <Expression>
+            | Id '++'
+            | Id '--'
+            | '++' Id
+            | '--' Id
+          
+! Function Declaration and Calling
+<Func Decl> ::= 'func' Id '(' ')' <Block>
+              | 'func' Id '(' <Typed IDs> ')' <Block>
+              | 'func' Id '(' ')' ':' <Type> <Block>
+              | 'func' Id '(' <Typed IDs> ')' ':' <Type> <Block>
+
+<Func Call> ::= Id '(' ')'
+              | Id '(' <Args> ')'
+
+! Return Statement
+<Return> ::= 'return'
+           | 'return' <Expression>
+
+! If Else
+<Condition> ::= 'if' '(' <Expression> ')' <Block>
+              | 'if' '(' <Expression> ')' <Block> <Else If>
+              | 'if' '(' <Expression> ')' <Block> <Else If> 'else' <Block>
+              | 'if' '(' <Expression> ')' <Block> 'else' <Block>
+
+
+! For and While Loops
+<For Loop> ::= 'for' '(' <For Init> ';' <Expression> ';' <Assign> ')' <Block>
+
+<While Loop> ::= 'while' '(' <Expression> ')' <Block>
+
+
+
